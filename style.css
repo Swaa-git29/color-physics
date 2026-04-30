@@ -1,0 +1,112 @@
+/* ========================================
+   COLOR PHYSICS — Design System
+   Playful Engine Aesthetic
+   ======================================== */
+
+:root {
+    --bg-grey: #1e272e;
+    --text-white: #ffffff;
+    --ui-glass: rgba(255, 255, 255, 0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-grey);
+    color: var(--text-white);
+    font-family: 'Fredoka', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+#physics-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+#ui {
+    position: fixed;
+    top: 2rem;
+    left: 2rem;
+    right: 2rem;
+    pointer-events: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.level-indicator {
+    background: var(--ui-glass);
+    backdrop-filter: blur(10px);
+    padding: 0.8rem 1.5rem;
+    border-radius: 1rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.palette {
+    pointer-events: auto;
+    display: flex;
+    gap: 1rem;
+    background: var(--ui-glass);
+    backdrop-filter: blur(10px);
+    padding: 1rem;
+    border-radius: 2rem;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.color-btn {
+    border: none;
+    background: var(--c);
+    color: white;
+    padding: 0.6rem 1.2rem;
+    border-radius: 1.5rem;
+    font-family: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+}
+
+.color-btn:active { transform: translateY(2px); box-shadow: none; }
+.color-btn.active {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px var(--c);
+}
+
+.instructions {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.4);
+    padding: 0.5rem 2rem;
+    border-radius: 2rem;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+#reset-btn {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 1rem;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
